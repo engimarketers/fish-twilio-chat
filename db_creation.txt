@@ -1,0 +1,23 @@
+
+CREATE DATABASE IF NOT EXISTS sms_chat_app CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+
+USE sms_chat_app;
+
+
+CREATE TABLE IF NOT EXISTS messages (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    from_number VARCHAR(20) NOT NULL,
+    to_number VARCHAR(20) NOT NULL,
+    message_body TEXT NOT NULL,
+    direction ENUM('inbound', 'outbound') NOT NULL,
+    message_sid VARCHAR(34) NOT NULL,
+    date_sent DATETIME DEFAULT CURRENT_TIMESTAMP,
+    INDEX (from_number),
+    INDEX (to_number),
+    INDEX (date_sent)
+);
+
+CREATE USER sms_chat_app@localhost IDENTIFIED BY 'REPLACE_WITH_DB_PASS';
+GRANT ALL PRIVILEGES ON sms_chat_app.* TO sms_chat_app@localhost;
+FLUSH PRIVILEGES;

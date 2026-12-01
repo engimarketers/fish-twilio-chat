@@ -1,0 +1,28 @@
+/* assets/css/styles.css */
+
+/* Chat window styling */
+.chat-window {
+    border: 1px solid #ccc;
+    padding: 10px;
+    height: 400px;
+    overflow-y: scroll;
+    margin-bottom: 20px;
+}
+
+.message {
+    margin-bottom: 15px;
+}
+
+.message.inbound {
+    text-align: left;
+}
+
+.message.outbound {
+    text-align: right;
+}
+
+.timestamp {
+    display: block;
+    font-size: 0.8em;
+    color: #999;
+}
