@@ -1,0 +1,55 @@
+<?php
+// Include database connection and Twilio SDK
+require_once __DIR__ . '/includes/db_connect.php';
+require_once __DIR__ . '/vendor/autoload.php';
+
+use Twilio\TwiML\MessagingResponse;
+
+try {
+    // Retrieve the incoming message data
+    $from = $_POST['From'] ?? '';
+    $to = $_POST['To'] ?? '';
+    $body = $_POST['Body'] ?? '';
+    $messageSid = $_POST['MessageSid'] ?? '';
+
+    // Validate required fields
+    if (empty($from) || empty($to) || empty($body) || empty($messageSid)) {
+        throw new Exception("Missing required POST parameters.");
+    }
+
+    // Ensure that phone numbers include '+'
+    if (strpos($from, '+') !== 0) {
+        $from = '+' . $from;
+    }
+    if (strpos($to, '+') !== 0) {
+        $to = '+' . $to;
+    }
+
+    // Insert the incoming message into the database
+    $stmt = $conn->prepare("
+        INSERT INTO messages (from_number, to_number, message_body, direction, message_sid) 
+        VALUES (?, ?, ?, 'inbound', ?)
+    ");
+    $stmt->bind_param("ssss", $from, $to, $body, $messageSid);
+    $stmt->execute();
+    $stmt->close();
+
+    // Send an empty TwiML response to Twilio
+    $response = new MessagingResponse();
+    header("Content-Type: text/xml");
+    echo $response;
+
+} catch (Exception $e) {
+    // Log the error
+    error_log("Error in webhook.php: " . $e->getMessage());
+
+    // Optionally, send an error response to Twilio
+    $response = new MessagingResponse();
+    $response->message("An error occurred processing your message.");
+    header("Content-Type: text/xml");
+    echo $response;
+
+    // Set HTTP response code to 500
+    http_response_code(500);
+}
+?>

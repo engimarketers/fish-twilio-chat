@@ -23,7 +23,7 @@ use Twilio\Values;
 use Twilio\Version;
 use Twilio\Deserialize;
 use Twilio\Rest\Assistants\V1\Knowledge\ChunkList;
-use Twilio\Rest\Assistants\V1\Knowledge\StatusList;
+use Twilio\Rest\Assistants\V1\Knowledge\KnowledgeStatusList;
 
 
 /**
@@ -34,13 +34,15 @@ use Twilio\Rest\Assistants\V1\Knowledge\StatusList;
  * @property string $name
  * @property string $status
  * @property string $type
+ * @property string $url
+ * @property string $embeddingModel
  * @property \DateTime $dateCreated
  * @property \DateTime $dateUpdated
  */
 class KnowledgeInstance extends InstanceResource
 {
     protected $_chunks;
-    protected $_status;
+    protected $_knowledgeStatus;
 
     /**
      * Initialize the KnowledgeInstance
@@ -49,7 +51,7 @@ class KnowledgeInstance extends InstanceResource
      * @param mixed[] $payload The response payload
      * @param string $id the Knowledge ID.
      */
-    public function __construct(Version $version, array $payload, string $id = null)
+    public function __construct(Version $version, array $payload, ?string $id = null)
     {
         parent::__construct($version);
 
@@ -62,6 +64,8 @@ class KnowledgeInstance extends InstanceResource
             'name' => Values::array_get($payload, 'name'),
             'status' => Values::array_get($payload, 'status'),
             'type' => Values::array_get($payload, 'type'),
+            'url' => Values::array_get($payload, 'url'),
+            'embeddingModel' => Values::array_get($payload, 'embedding_model'),
             'dateCreated' => Deserialize::dateTime(Values::array_get($payload, 'date_created')),
             'dateUpdated' => Deserialize::dateTime(Values::array_get($payload, 'date_updated')),
         ];
@@ -132,11 +136,11 @@ class KnowledgeInstance extends InstanceResource
     }
 
     /**
-     * Access the status
+     * Access the knowledgeStatus
      */
-    protected function getStatus(): StatusList
+    protected function getKnowledgeStatus(): KnowledgeStatusList
     {
-        return $this->proxy()->status;
+        return $this->proxy()->knowledgeStatus;
     }
 
     /**

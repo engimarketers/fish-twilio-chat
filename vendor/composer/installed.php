@@ -20,9 +20,9 @@
             'dev_requirement' => false,
         ),
         'twilio/sdk' => array(
-            'pretty_version' => '8.3.1',
-            'version' => '8.3.1.0',
-            'reference' => 'bfbb3bd7f274ccd3948f5c98f108c64a2db470d7',
+            'pretty_version' => '8.8.0',
+            'version' => '8.8.0.0',
+            'reference' => '802162f9c9527c426032e5b1cd49827e60ae9626',
             'type' => 'library',
             'install_path' => __DIR__ . '/../twilio/sdk',
             'aliases' => array(),

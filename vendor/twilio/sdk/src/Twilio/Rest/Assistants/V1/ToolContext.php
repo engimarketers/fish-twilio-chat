@@ -62,6 +62,26 @@ class ToolContext extends InstanceContext
 
 
     /**
+     * Fetch the ToolInstance
+     *
+     * @return ToolInstance Fetched ToolInstance
+     * @throws TwilioException When an HTTP error occurs.
+     */
+    public function fetch(): ToolInstance
+    {
+
+        $headers = Values::of(['Content-Type' => 'application/x-www-form-urlencoded', 'Accept' => 'application/json' ]);
+        $payload = $this->version->fetch('GET', $this->uri, [], [], $headers);
+
+        return new ToolInstance(
+            $this->version,
+            $payload,
+            $this->solution['id']
+        );
+    }
+
+
+    /**
      * Update the ToolInstance
      *
      * @return ToolInstance Updated ToolInstance
@@ -70,9 +90,8 @@ class ToolContext extends InstanceContext
     public function update(): ToolInstance
     {
 
-        $headers = Values::of(['Content-Type' => 'application/x-www-form-urlencoded' ]);
+        $headers = Values::of(['Content-Type' => 'application/json', 'Accept' => 'application/json' ]);
         $data = $assistantsV1ServiceUpdateToolRequest->toArray();
-        $headers['Content-Type'] = 'application/json';
         $payload = $this->version->update('PUT', $this->uri, [], $data, $headers);
 
         return new ToolInstance(

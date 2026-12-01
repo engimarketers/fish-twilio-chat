@@ -37,6 +37,7 @@ abstract class KnowledgeModels
      * @property string $name The name of the tool.
      * @property AssistantsV1ServiceCreatePolicyRequest $policy
      * @property string $type The type of the knowledge source.
+     * @property string $embeddingModel The embedding model to be used for the knowledge source. It's required for 'Database' type but disallowed for other types.
     */
     public static function createAssistantsV1ServiceCreateKnowledgeRequest(array $payload = []): AssistantsV1ServiceCreateKnowledgeRequest
     {
@@ -49,6 +50,7 @@ abstract class KnowledgeModels
      * @property string $name The name of the knowledge source.
      * @property AssistantsV1ServiceCreatePolicyRequest $policy
      * @property string $type The description of the knowledge source.
+     * @property string $embeddingModel The embedding model to be used for the knowledge source. It's only applicable to 'Database' type.
     */
     public static function createAssistantsV1ServiceUpdateKnowledgeRequest(array $payload = []): AssistantsV1ServiceUpdateKnowledgeRequest
     {
@@ -75,7 +77,7 @@ class AssistantsV1ServiceCreatePolicyRequest implements \JsonSerializable
         $this->description = Values::array_get($payload, 'description');
         $this->id = Values::array_get($payload, 'id');
         $this->name = Values::array_get($payload, 'name');
-        $this->policyDetails = Values::array_get($payload, 'policyDetails');
+        $this->policyDetails = Values::array_get($payload, 'policy_details');
         $this->type = Values::array_get($payload, 'type');
     }
 
@@ -86,13 +88,22 @@ class AssistantsV1ServiceCreatePolicyRequest implements \JsonSerializable
 
     public function jsonSerialize(): array
     {
-        return [
-            'description' => $this->description,
-            'id' => $this->id,
-            'name' => $this->name,
-            'policyDetails' => $this->policyDetails,
-            'type' => $this->type
+        $jsonString = [
+            'policy_details' => $this->policyDetails
         ];
+        if (isset($this->description)) {
+            $jsonString['description'] = $this->description;
+        }
+        if (isset($this->id)) {
+            $jsonString['id'] = $this->id;
+        }
+        if (isset($this->name)) {
+            $jsonString['name'] = $this->name;
+        }
+        if (isset($this->type)) {
+            $jsonString['type'] = $this->type;
+        }
+        return $jsonString;
     }
 }
 
@@ -105,6 +116,7 @@ class AssistantsV1ServiceCreateKnowledgeRequest implements \JsonSerializable
      * @property string $name The name of the tool.
      * @property AssistantsV1ServiceCreatePolicyRequest $policy
      * @property string $type The type of the knowledge source.
+     * @property string $embeddingModel The embedding model to be used for the knowledge source. It's required for 'Database' type but disallowed for other types.
     */
         protected $assistantId;
         protected $description;
@@ -112,13 +124,15 @@ class AssistantsV1ServiceCreateKnowledgeRequest implements \JsonSerializable
         protected $name;
         protected $policy;
         protected $type;
+        protected $embeddingModel;
     public function __construct(array $payload = []) {
-        $this->assistantId = Values::array_get($payload, 'assistantId');
+        $this->assistantId = Values::array_get($payload, 'assistant_id');
         $this->description = Values::array_get($payload, 'description');
-        $this->knowledgeSourceDetails = Values::array_get($payload, 'knowledgeSourceDetails');
+        $this->knowledgeSourceDetails = Values::array_get($payload, 'knowledge_source_details');
         $this->name = Values::array_get($payload, 'name');
         $this->policy = Values::array_get($payload, 'policy');
         $this->type = Values::array_get($payload, 'type');
+        $this->embeddingModel = Values::array_get($payload, 'embedding_model');
     }
 
     public function toArray(): array
@@ -128,14 +142,26 @@ class AssistantsV1ServiceCreateKnowledgeRequest implements \JsonSerializable
 
     public function jsonSerialize(): array
     {
-        return [
-            'assistantId' => $this->assistantId,
-            'description' => $this->description,
-            'knowledgeSourceDetails' => $this->knowledgeSourceDetails,
+        $jsonString = [
             'name' => $this->name,
-            'policy' => $this->policy,
             'type' => $this->type
         ];
+        if (isset($this->assistantId)) {
+            $jsonString['assistant_id'] = $this->assistantId;
+        }
+        if (isset($this->description)) {
+            $jsonString['description'] = $this->description;
+        }
+        if (isset($this->knowledgeSourceDetails)) {
+            $jsonString['knowledge_source_details'] = $this->knowledgeSourceDetails;
+        }
+        if (isset($this->policy)) {
+            $jsonString['policy'] = $this->policy;
+        }
+        if (isset($this->embeddingModel)) {
+            $jsonString['embedding_model'] = $this->embeddingModel;
+        }
+        return $jsonString;
     }
 }
 
@@ -147,18 +173,21 @@ class AssistantsV1ServiceUpdateKnowledgeRequest implements \JsonSerializable
      * @property string $name The name of the knowledge source.
      * @property AssistantsV1ServiceCreatePolicyRequest $policy
      * @property string $type The description of the knowledge source.
+     * @property string $embeddingModel The embedding model to be used for the knowledge source. It's only applicable to 'Database' type.
     */
         protected $description;
         protected $knowledgeSourceDetails;
         protected $name;
         protected $policy;
         protected $type;
+        protected $embeddingModel;
     public function __construct(array $payload = []) {
         $this->description = Values::array_get($payload, 'description');
-        $this->knowledgeSourceDetails = Values::array_get($payload, 'knowledgeSourceDetails');
+        $this->knowledgeSourceDetails = Values::array_get($payload, 'knowledge_source_details');
         $this->name = Values::array_get($payload, 'name');
         $this->policy = Values::array_get($payload, 'policy');
         $this->type = Values::array_get($payload, 'type');
+        $this->embeddingModel = Values::array_get($payload, 'embedding_model');
     }
 
     public function toArray(): array
@@ -168,13 +197,27 @@ class AssistantsV1ServiceUpdateKnowledgeRequest implements \JsonSerializable
 
     public function jsonSerialize(): array
     {
-        return [
-            'description' => $this->description,
-            'knowledgeSourceDetails' => $this->knowledgeSourceDetails,
-            'name' => $this->name,
-            'policy' => $this->policy,
-            'type' => $this->type
+        $jsonString = [
         ];
+        if (isset($this->description)) {
+            $jsonString['description'] = $this->description;
+        }
+        if (isset($this->knowledgeSourceDetails)) {
+            $jsonString['knowledge_source_details'] = $this->knowledgeSourceDetails;
+        }
+        if (isset($this->name)) {
+            $jsonString['name'] = $this->name;
+        }
+        if (isset($this->policy)) {
+            $jsonString['policy'] = $this->policy;
+        }
+        if (isset($this->type)) {
+            $jsonString['type'] = $this->type;
+        }
+        if (isset($this->embeddingModel)) {
+            $jsonString['embedding_model'] = $this->embeddingModel;
+        }
+        return $jsonString;
     }
 }
 

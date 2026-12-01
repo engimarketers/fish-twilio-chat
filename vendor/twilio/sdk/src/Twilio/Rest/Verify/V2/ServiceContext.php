@@ -103,7 +103,7 @@ class ServiceContext extends InstanceContext
     public function fetch(): ServiceInstance
     {
 
-        $headers = Values::of(['Content-Type' => 'application/x-www-form-urlencoded' ]);
+        $headers = Values::of(['Content-Type' => 'application/x-www-form-urlencoded', 'Accept' => 'application/json' ]);
         $payload = $this->version->fetch('GET', $this->uri, [], [], $headers);
 
         return new ServiceInstance(
@@ -165,11 +165,23 @@ class ServiceContext extends InstanceContext
                 $options['whatsappMsgServiceSid'],
             'Whatsapp.From' =>
                 $options['whatsappFrom'],
+            'Passkeys.RelyingParty.Id' =>
+                $options['passkeysRelyingPartyId'],
+            'Passkeys.RelyingParty.Name' =>
+                $options['passkeysRelyingPartyName'],
+            'Passkeys.RelyingParty.Origins' =>
+                $options['passkeysRelyingPartyOrigins'],
+            'Passkeys.AuthenticatorAttachment' =>
+                $options['passkeysAuthenticatorAttachment'],
+            'Passkeys.DiscoverableCredentials' =>
+                $options['passkeysDiscoverableCredentials'],
+            'Passkeys.UserVerification' =>
+                $options['passkeysUserVerification'],
             'VerifyEventSubscriptionEnabled' =>
                 Serialize::booleanToString($options['verifyEventSubscriptionEnabled']),
         ]);
 
-        $headers = Values::of(['Content-Type' => 'application/x-www-form-urlencoded' ]);
+        $headers = Values::of(['Content-Type' => 'application/x-www-form-urlencoded', 'Accept' => 'application/json' ]);
         $payload = $this->version->update('POST', $this->uri, [], $data, $headers);
 
         return new ServiceInstance(

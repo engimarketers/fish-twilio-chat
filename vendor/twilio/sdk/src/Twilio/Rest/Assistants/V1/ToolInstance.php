@@ -33,8 +33,10 @@ use Twilio\Deserialize;
  * @property string $name
  * @property bool $requiresAuth
  * @property string $type
+ * @property string $url
  * @property \DateTime $dateCreated
  * @property \DateTime $dateUpdated
+ * @property string[] $policies
  */
 class ToolInstance extends InstanceResource
 {
@@ -45,7 +47,7 @@ class ToolInstance extends InstanceResource
      * @param mixed[] $payload The response payload
      * @param string $id The tool ID.
      */
-    public function __construct(Version $version, array $payload, string $id = null)
+    public function __construct(Version $version, array $payload, ?string $id = null)
     {
         parent::__construct($version);
 
@@ -59,8 +61,10 @@ class ToolInstance extends InstanceResource
             'name' => Values::array_get($payload, 'name'),
             'requiresAuth' => Values::array_get($payload, 'requires_auth'),
             'type' => Values::array_get($payload, 'type'),
+            'url' => Values::array_get($payload, 'url'),
             'dateCreated' => Deserialize::dateTime(Values::array_get($payload, 'date_created')),
             'dateUpdated' => Deserialize::dateTime(Values::array_get($payload, 'date_updated')),
+            'policies' => Values::array_get($payload, 'policies'),
         ];
 
         $this->solution = ['id' => $id ?: $this->properties['id'], ];
@@ -94,6 +98,18 @@ class ToolInstance extends InstanceResource
     {
 
         return $this->proxy()->delete();
+    }
+
+    /**
+     * Fetch the ToolInstance
+     *
+     * @return ToolInstance Fetched ToolInstance
+     * @throws TwilioException When an HTTP error occurs.
+     */
+    public function fetch(): ToolInstance
+    {
+
+        return $this->proxy()->fetch();
     }
 
     /**

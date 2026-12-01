@@ -2,23 +2,42 @@
 require_once '../includes/db_connect.php';
 require_once '../classes/TwilioHandler.php';
 
-// Ensure the session is started if you are using sessions
-// session_start();
-
+// Get the number from the URL parameter
 $number = $_GET['number'] ?? '';
 
 if (empty($number)) {
     die("No number specified.");
 }
 
-// Fetch messages involving this number
-$stmt = $conn->prepare("SELECT * FROM messages WHERE from_number = ? OR to_number = ? ORDER BY date_sent ASC");
+// Trim whitespace and replace spaces (in case '+' was converted to space)
+$number = trim($number);
+$number = str_replace(' ', '', $number);
 
-// Assign $number to separate variables to avoid pass-by-reference errors
-$from_number = $number;
-$to_number = $number;
+// If the number starts with '00', replace it with '+'
+if (strpos($number, '00') === 0) {
+    $number = '+' . substr($number, 2);
+}
 
-$stmt->bind_param("ss", $from_number, $to_number);
+// Ensure the phone number includes '+'
+if (strpos($number, '+') !== 0) {
+    $number = '+' . $number;
+}
+
+// Normalize the number by removing '+'
+$normalized_number = str_replace('+', '', $number);
+
+// Fetch messages involving this number, normalizing phone numbers for comparison
+$stmt = $conn->prepare("
+    SELECT * FROM messages 
+    WHERE REPLACE(from_number, '+', '') = ? 
+       OR REPLACE(to_number, '+', '') = ? 
+    ORDER BY date_sent ASC
+");
+
+// Bind the parameters
+$stmt->bind_param("ss", $normalized_number, $normalized_number);
+
+// Execute the query
 $stmt->execute();
 $result = $stmt->get_result();
 
@@ -38,14 +57,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // Send the message via Twilio
     $messageInstance = $twilio->sendMessage($number, $messageBody);
 
-    // Assign values to variables for bind_param
-    $from_number = TWILIO_NUMBER;
-    $to_number = $number;
+    // Prepare data for insertion
+    $from_number = TWILIO_NUMBER;  // Ensure TWILIO_NUMBER includes '+'
+    $to_number = $number;          // $number now includes '+'
+
     $message_body = $messageBody;
     $message_sid = $messageInstance->sid;
 
     // Insert the outgoing message into the database
-    $stmt = $conn->prepare("INSERT INTO messages (from_number, to_number, message_body, direction, message_sid) VALUES (?, ?, ?, 'outbound', ?)");
+    $stmt = $conn->prepare("
+        INSERT INTO messages (from_number, to_number, message_body, direction, message_sid) 
+        VALUES (?, ?, ?, 'outbound', ?)
+    ");
     $stmt->bind_param("ssss", $from_number, $to_number, $message_body, $message_sid);
     $stmt->execute();
     $stmt->close();
@@ -55,18 +78,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     exit();
 }
 ?>
-
 <?php include '../includes/header.php'; ?>
 
 <div class="container">
     <h2>Chat with <?php echo htmlspecialchars($number); ?></h2>
     <div class="chat-window">
-        <?php foreach ($messages as $message): ?>
-            <div class="message <?php echo $message['direction']; ?>">
-                <p><?php echo nl2br(htmlspecialchars($message['message_body'])); ?></p>
-                <span class="timestamp"><?php echo htmlspecialchars($message['date_sent']); ?></span>
-            </div>
-        <?php endforeach; ?>
+        <?php if (!empty($messages)): ?>
+            <?php foreach ($messages as $message): ?>
+                <div class="message <?php echo $message['direction']; ?>">
+                    <p><?php echo nl2br(htmlspecialchars($message['message_body'])); ?></p>
+                    <span class="timestamp"><?php echo htmlspecialchars($message['date_sent']); ?></span>
+                </div>
+            <?php endforeach; ?>
+        <?php else: ?>
+            <p>No messages found for this number.</p>
+        <?php endif; ?>
     </div>
     <form method="post" action="">
         <div class="mb-3">

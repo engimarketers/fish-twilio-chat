@@ -28,6 +28,7 @@ use Twilio\Base\BaseClient as BaseClient;
  * @property Events $events
  * @property FlexApi $flexApi
  * @property FrontlineApi $frontlineApi
+ * @property PreviewIam $previewIam
  * @property Iam $iam
  * @property Insights $insights
  * @property Intelligence $intelligence
@@ -35,7 +36,6 @@ use Twilio\Base\BaseClient as BaseClient;
  * @property Lookups $lookups
  * @property Marketplace $marketplace
  * @property Messaging $messaging
- * @property Microvisor $microvisor
  * @property Monitor $monitor
  * @property Notify $notify
  * @property Numbers $numbers
@@ -109,6 +109,7 @@ class Client extends BaseClient {
     protected $_events;
     protected $_flexApi;
     protected $_frontlineApi;
+    protected $_previewIam;
     protected $_iam;
     protected $_insights;
     protected $_intelligence;
@@ -116,7 +117,6 @@ class Client extends BaseClient {
     protected $_lookups;
     protected $_marketplace;
     protected $_messaging;
-    protected $_microvisor;
     protected $_monitor;
     protected $_notify;
     protected $_numbers;
@@ -248,6 +248,17 @@ class Client extends BaseClient {
         return $this->_frontlineApi;
     }
     /**
+     * Access the PreviewIam Twilio Domain
+     *
+     * @return PreviewIam PreviewIam Twilio Domain
+     */
+    protected function getPreviewIam(): PreviewIam {
+        if (!$this->_previewIam) {
+            $this->_previewIam = new PreviewIam($this);
+        }
+        return $this->_previewIam;
+    }
+    /**
      * Access the Iam Twilio Domain
      *
      * @return Iam Iam Twilio Domain
@@ -323,17 +334,6 @@ class Client extends BaseClient {
             $this->_messaging = new Messaging($this);
         }
         return $this->_messaging;
-    }
-    /**
-     * Access the Microvisor Twilio Domain
-     *
-     * @return Microvisor Microvisor Twilio Domain
-     */
-    protected function getMicrovisor(): Microvisor {
-        if (!$this->_microvisor) {
-            $this->_microvisor = new Microvisor($this);
-        }
-        return $this->_microvisor;
     }
     /**
      * Access the Monitor Twilio Domain

@@ -1,0 +1,54 @@
+<?php
+ini_set('display_errors', 1);
+ini_set('display_startup_errors', 1);
+error_reporting(E_ALL);
+
+// Log errors to a file
+ini_set('log_errors', 1);
+ini_set('error_log', '/var/log/apache2/webhook_error.log');
+
+require_once 'includes/db_connect.php';
+require_once 'vendor/autoload.php'; // Ensure this path is correct
+
+// Use the Twilio helper library
+use Twilio\Twiml;
+
+try {
+    // Retrieve the incoming message data
+    $from = isset($_POST['From']) ? $_POST['From'] : '';
+    $to = isset($_POST['To']) ? $_POST['To'] : '';
+    $body = isset($_POST['Body']) ? $_POST['Body'] : '';
+    $messageSid = isset($_POST['MessageSid']) ? $_POST['MessageSid'] : '';
+
+    // Validate required fields
+    if (empty($from) || empty($to) || empty($body) || empty($messageSid)) {
+        throw new Exception("Missing required POST parameters.");
+    }
+
+    // Insert the incoming message into the database
+    $stmt = $conn->prepare("INSERT INTO messages (from_number, to_number, message_body, direction, message_sid) VALUES (?, ?, ?, 'inbound', ?)");
+    if (!$stmt) {
+        throw new Exception("Prepare statement failed: " . $conn->error);
+    }
+
+    $stmt->bind_param("ssss", $from, $to, $body, $messageSid);
+    if (!$stmt->execute()) {
+        throw new Exception("Execute failed: " . $stmt->error);
+    }
+    $stmt->close();
+
+    // Send an empty response to Twilio
+    $response = new Twiml();
+    header("Content-Type: text/xml");
+    echo $response;
+
+} catch (Exception $e) {
+    error_log("Error in webhook.php: " . $e->getMessage());
+    // Optionally, send a TwiML response with an error message
+    $response = new Twiml();
+    $response->message("An error occurred.");
+    header("Content-Type: text/xml");
+    echo $response;
+    http_response_code(500);
+}
+?>

@@ -62,11 +62,14 @@ class MarketplaceV1InstalledAddOnInstalledAddOnUsageBillableItems implements \Js
 
     public function jsonSerialize(): array
     {
-        return [
+        $jsonString = [
             'quantity' => $this->quantity,
-            'sid' => $this->sid,
-            'submitted' => $this->submitted
+            'sid' => $this->sid
         ];
+        if (isset($this->submitted)) {
+            $jsonString['submitted'] = $this->submitted;
+        }
+        return $jsonString;
     }
 }
 
@@ -79,8 +82,8 @@ class MarketplaceV1InstalledAddOnInstalledAddOnUsage implements \JsonSerializabl
         protected $totalSubmitted;
         protected $billableItems;
     public function __construct(array $payload = []) {
-        $this->totalSubmitted = Values::array_get($payload, 'totalSubmitted');
-        $this->billableItems = Values::array_get($payload, 'billableItems');
+        $this->totalSubmitted = Values::array_get($payload, 'total_submitted');
+        $this->billableItems = Values::array_get($payload, 'billable_items');
     }
 
     public function toArray(): array
@@ -90,10 +93,13 @@ class MarketplaceV1InstalledAddOnInstalledAddOnUsage implements \JsonSerializabl
 
     public function jsonSerialize(): array
     {
-        return [
-            'totalSubmitted' => $this->totalSubmitted,
-            'billableItems' => $this->billableItems
+        $jsonString = [
+            'billable_items' => $this->billableItems
         ];
+        if (isset($this->totalSubmitted)) {
+            $jsonString['total_submitted'] = $this->totalSubmitted;
+        }
+        return $jsonString;
     }
 }
 

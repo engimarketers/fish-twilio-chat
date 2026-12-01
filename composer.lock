@@ -4,26 +4,27 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "a212d2a46dca5afee8d1b96a5be14582",
+    "content-hash": "221197986fe0230d0c0034bde776ae6b",
     "packages": [
         {
             "name": "twilio/sdk",
-            "version": "8.3.1",
+            "version": "8.8.0",
             "source": {
                 "type": "git",
-                "url": "https://github.com/twilio/twilio-php.git",
-                "reference": "bfbb3bd7f274ccd3948f5c98f108c64a2db470d7"
+                "url": "https://github.com/twilio/twilio-php",
+                "reference": "802162f9c9527c426032e5b1cd49827e60ae9626"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/twilio/twilio-php/zipball/bfbb3bd7f274ccd3948f5c98f108c64a2db470d7",
-                "reference": "bfbb3bd7f274ccd3948f5c98f108c64a2db470d7",
+                "url": "https://api.github.com/repos/twilio/twilio-php/zipball/802162f9c9527c426032e5b1cd49827e60ae9626",
+                "reference": "802162f9c9527c426032e5b1cd49827e60ae9626",
                 "shasum": ""
             },
             "require": {
                 "php": ">=7.1.0"
             },
             "require-dev": {
+                "friendsofphp/php-cs-fixer": "^3.0",
                 "guzzlehttp/guzzle": "^6.3 || ^7.0",
                 "phpunit/phpunit": ">=7.0 < 10"
             },
@@ -53,11 +54,7 @@
                 "sms",
                 "twilio"
             ],
-            "support": {
-                "issues": "https://github.com/twilio/twilio-php/issues",
-                "source": "https://github.com/twilio/twilio-php/tree/8.3.1"
-            },
-            "time": "2024-09-18T13:24:34+00:00"
+            "time": "2025-09-04T10:19:52+00:00"
         }
     ],
     "packages-dev": [],

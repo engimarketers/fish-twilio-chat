@@ -78,7 +78,7 @@ class AssistantsV1ServiceCreatePolicyRequest implements \JsonSerializable
         $this->description = Values::array_get($payload, 'description');
         $this->id = Values::array_get($payload, 'id');
         $this->name = Values::array_get($payload, 'name');
-        $this->policyDetails = Values::array_get($payload, 'policyDetails');
+        $this->policyDetails = Values::array_get($payload, 'policy_details');
         $this->type = Values::array_get($payload, 'type');
     }
 
@@ -89,13 +89,22 @@ class AssistantsV1ServiceCreatePolicyRequest implements \JsonSerializable
 
     public function jsonSerialize(): array
     {
-        return [
-            'description' => $this->description,
-            'id' => $this->id,
-            'name' => $this->name,
-            'policyDetails' => $this->policyDetails,
-            'type' => $this->type
+        $jsonString = [
+            'policy_details' => $this->policyDetails
         ];
+        if (isset($this->description)) {
+            $jsonString['description'] = $this->description;
+        }
+        if (isset($this->id)) {
+            $jsonString['id'] = $this->id;
+        }
+        if (isset($this->name)) {
+            $jsonString['name'] = $this->name;
+        }
+        if (isset($this->type)) {
+            $jsonString['type'] = $this->type;
+        }
+        return $jsonString;
     }
 }
 
@@ -118,7 +127,7 @@ class AssistantsV1ServiceCreateToolRequest implements \JsonSerializable
         protected $policy;
         protected $type;
     public function __construct(array $payload = []) {
-        $this->assistantId = Values::array_get($payload, 'assistantId');
+        $this->assistantId = Values::array_get($payload, 'assistant_id');
         $this->description = Values::array_get($payload, 'description');
         $this->enabled = Values::array_get($payload, 'enabled');
         $this->meta = Values::array_get($payload, 'meta');
@@ -134,15 +143,24 @@ class AssistantsV1ServiceCreateToolRequest implements \JsonSerializable
 
     public function jsonSerialize(): array
     {
-        return [
-            'assistantId' => $this->assistantId,
-            'description' => $this->description,
+        $jsonString = [
             'enabled' => $this->enabled,
-            'meta' => $this->meta,
             'name' => $this->name,
-            'policy' => $this->policy,
             'type' => $this->type
         ];
+        if (isset($this->assistantId)) {
+            $jsonString['assistant_id'] = $this->assistantId;
+        }
+        if (isset($this->description)) {
+            $jsonString['description'] = $this->description;
+        }
+        if (isset($this->meta)) {
+            $jsonString['meta'] = $this->meta;
+        }
+        if (isset($this->policy)) {
+            $jsonString['policy'] = $this->policy;
+        }
+        return $jsonString;
     }
 }
 
@@ -165,7 +183,7 @@ class AssistantsV1ServiceUpdateToolRequest implements \JsonSerializable
         protected $policy;
         protected $type;
     public function __construct(array $payload = []) {
-        $this->assistantId = Values::array_get($payload, 'assistantId');
+        $this->assistantId = Values::array_get($payload, 'assistant_id');
         $this->description = Values::array_get($payload, 'description');
         $this->enabled = Values::array_get($payload, 'enabled');
         $this->meta = Values::array_get($payload, 'meta');
@@ -181,15 +199,30 @@ class AssistantsV1ServiceUpdateToolRequest implements \JsonSerializable
 
     public function jsonSerialize(): array
     {
-        return [
-            'assistantId' => $this->assistantId,
-            'description' => $this->description,
-            'enabled' => $this->enabled,
-            'meta' => $this->meta,
-            'name' => $this->name,
-            'policy' => $this->policy,
-            'type' => $this->type
+        $jsonString = [
         ];
+        if (isset($this->assistantId)) {
+            $jsonString['assistant_id'] = $this->assistantId;
+        }
+        if (isset($this->description)) {
+            $jsonString['description'] = $this->description;
+        }
+        if (isset($this->enabled)) {
+            $jsonString['enabled'] = $this->enabled;
+        }
+        if (isset($this->meta)) {
+            $jsonString['meta'] = $this->meta;
+        }
+        if (isset($this->name)) {
+            $jsonString['name'] = $this->name;
+        }
+        if (isset($this->policy)) {
+            $jsonString['policy'] = $this->policy;
+        }
+        if (isset($this->type)) {
+            $jsonString['type'] = $this->type;
+        }
+        return $jsonString;
     }
 }
 
